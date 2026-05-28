@@ -1,5 +1,7 @@
 # Stage 5 — Upscale (Replicate Real-ESRGAN)
 
+**Status:** Phase 0 — scaffold only. Spike 2 calls Replicate directly; Spike 4 (D7) validates DPI quality across 5 images before production worker is built.
+
 **What it does:** Takes approved images and upscales them to ≥300 DPI at print dimensions using Replicate's Real-ESRGAN model. Validates output via Sharp.js DPI gate.
 
 **Input:**

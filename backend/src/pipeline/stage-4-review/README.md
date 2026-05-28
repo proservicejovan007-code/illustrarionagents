@@ -1,5 +1,7 @@
 # Stage 4 — Image Preview & Review (Human Gate)
 
+**Status:** Phase 0 — scaffold only. Skipped in Spike 2 (auto-approves the single Chanterelle image). API endpoints implemented in Phase 3.
+
 **What it does:** The first human approval point. Exposes API endpoints for listing generated images, approving them, or triggering a regeneration with a new version.
 
 In V1 this is **API only** — no UI. Operator uses curl / Postman until Phase 3.

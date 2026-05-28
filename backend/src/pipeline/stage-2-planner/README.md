@@ -1,5 +1,7 @@
 # Stage 2 — Scene & Page Planner
 
+**Status:** Phase 0 — scaffold only. A minimal Spike 2 implementation (deterministic, single layout) lands D2–D3; full 9-layout logic lands in Phase 2.
+
 **What it does:** For each page manifest, picks the layout template (1–9) and assembles the complete image generation prompt by combining the master style block, layout shell, illustration subject, annotations, and warnings.
 
 **Input:**

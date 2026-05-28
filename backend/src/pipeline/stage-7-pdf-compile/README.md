@@ -1,5 +1,7 @@
 # Stage 7 — Final PDF Compilation
 
+**Status:** Phase 0 — scaffold only. Implementation in Phase 6 of the production build, after Stage 6 layout engine is proven.
+
 **What it does:** Stitches all chapter PDFs into one final book PDF, embeds sRGB color profile, validates page count + bleed dimensions, hands off to operator for KDP upload.
 
 **Input:**

@@ -1,5 +1,7 @@
 # services/storage
 
+**Status:** Phase 0 — scaffold only. `LocalStorageService` implementation in Phase 1; `StorageService` interface used by Spike 2 directly.
+
 `StorageService` interface — the storage abstraction.
 
 **Why this exists:** V1 uses local disk. V2 swaps to S3. By going through an interface from Day 1, the swap is a 50-line change.

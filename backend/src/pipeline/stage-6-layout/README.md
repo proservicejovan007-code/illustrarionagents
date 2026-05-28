@@ -1,5 +1,7 @@
 # Stage 6 — Layout Engine
 
+**Status:** Phase 0 — scaffold only. Engine choice deferred to Spike 1 (D4–D6); single-page layout for Spike 2 lands D3 once Spike 1 has a frontrunner.
+
 **What it does:** Renders the book chapter-by-chapter into individual chapter PDFs. Reads page manifests + upscaled images + project config (typography, colors, layouts), produces print-ready chapter PDFs.
 
 **Chapter-by-chapter (not whole-book) rendering is mandatory** — prevents memory blowups on 240-page books.

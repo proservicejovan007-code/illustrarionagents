@@ -1,5 +1,7 @@
 # Stage 8 — Ebook Export (EPUB)
 
+**Status:** Phase 0 — scaffold only. Spike 5 (D9) validates EPUB quality end-to-end before production worker is built.
+
 **What it does:** Generates a Kindle-compatible EPUB directly from page manifests and manuscript text. **Not** from the PDF — PDF-to-EPUB conversion produces broken reflow.
 
 **Input:**

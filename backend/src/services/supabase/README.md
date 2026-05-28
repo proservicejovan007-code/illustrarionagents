@@ -1,5 +1,7 @@
 # services/supabase
 
+**Status:** Phase 0 — scaffold only. Implementation in Phase 1 (auth + DB connection).
+
 Supabase Auth + Postgres client wrappers.
 
 **Auth (v1):**

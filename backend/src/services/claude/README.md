@@ -1,5 +1,7 @@
 # services/claude
 
+**Status:** Phase 0 — scaffold only. Implementation lands in Phase 1.5 alongside the real Claude-based manifest generator.
+
 Typed wrapper around the Anthropic SDK.
 
 **What it does:** Single entry point for every Claude API call. Enforces tool-call JSON mode, temperature 0, retry policy, structured logging.

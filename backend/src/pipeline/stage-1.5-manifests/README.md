@@ -1,5 +1,7 @@
 # Stage 1.5 — Manifest Generation ⭐
 
+**Status:** Phase 0 — scaffold only. First production code lands in Phase 1.5; Spike 2 prototypes a hand-authored manifest to skip Claude for the vertical slice.
+
 **What it does:** Reads the full manuscript exactly once via Claude (Sonnet 4.5) and produces three levels of manifests:
 
 1. **Book manifest** — full scope, chapter list, total pages, total images

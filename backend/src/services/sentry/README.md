@@ -1,5 +1,7 @@
 # services/sentry
 
+**Status:** Phase 0 — scaffold only. Smoke-test init proven; production init in Phase 1.
+
 Sentry initialization for backend.
 
 **What it does:** Captures unhandled errors, BullMQ worker failures, and pipeline DLQ entries. Free tier covers ~5K errors/month — enough for v1.

@@ -1,5 +1,7 @@
 # Stage 1 — Manuscript Ingestion
 
+**Status:** Phase 0 — scaffold only. Implementation lands in Phase 1.5 after the Spike 2 vertical slice proves the end-to-end flow.
+
 **What it does:** Accepts the manuscript `.md` upload, validates structure, normalizes encoding, stores the canonical copy on disk, and records the project in the DB.
 
 **Input:**

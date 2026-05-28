@@ -1,5 +1,7 @@
 # Stage 3 — Image Generation
 
+**Status:** Phase 0 — scaffold only. Spike 2 calls gpt-image-1 directly (no BullMQ); BullMQ worker integration in Phase 3.
+
 **What it does:** Consumes the BullMQ `image-generation` queue, calls OpenAI gpt-image-1 with the assembled prompt, stores the raw PNG, records a new version row.
 
 **Input:**

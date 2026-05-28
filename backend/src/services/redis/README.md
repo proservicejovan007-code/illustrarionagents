@@ -1,5 +1,7 @@
 # services/redis
 
+**Status:** Phase 0 — scaffold only. Implementation in Phase 1 alongside first BullMQ worker.
+
 Upstash Redis connection — used exclusively by BullMQ.
 
 **Why Upstash:** Hosted, serverless, generous free tier, native Redis protocol (BullMQ does NOT work with the REST-only URL).

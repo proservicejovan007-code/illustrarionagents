@@ -1,5 +1,7 @@
 # services/openai
 
+**Status:** Phase 0 — scaffold only. Implementation in Spike 2 (D2) and lifted into production worker in Phase 3.
+
 Typed wrapper around the OpenAI SDK for **gpt-image-1** only.
 
 **What it does:** Image generation. Nothing else. (Text models go via Claude.)

@@ -1,5 +1,7 @@
 # services/replicate
 
+**Status:** Phase 0 — scaffold only. Implementation in Spike 2 (D2) and Spike 4 (D7) validates quality before production worker.
+
 Typed wrapper around the Replicate SDK for Real-ESRGAN upscaling.
 
 **What it does:** Submits upscale predictions, polls until complete, downloads result.
