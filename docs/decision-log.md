@@ -52,6 +52,28 @@ Phase 0 Spike 1 (D4–D6) renders the same 30-page test through both and a winne
 
 ---
 
+## ADR-003a · 2026-01 · PDF Engine — SUPERSEDED → Puppeteer + Paged.js
+
+**Decision:** **Puppeteer + Paged.js wins.** `@react-pdf/renderer` is out.
+
+**Supersedes:** ADR-003.
+
+**Decision date:** Phase 0 Day 4 (ahead of the D6 schedule).
+
+**Evidence (Spike 1, see `/spikes/pdf-engine-bakeoff/RESULTS.md`):**
+- Puppeteer + Paged.js: rendered 30-page fixture into a 38-page PDF in 3.5 s, peak heap 20.2 MB, 0.57 MB PDF. Bleed-correct at 8.625 × 11.25 in. Native page-break and continuation handling.
+- `@react-pdf/renderer`: **never reached render** — its reconciler ships as CommonJS, conflicts with our `type: module` ESM monorepo, and required multiple unviable workarounds (CJS sub-workspace, bundler wrap, or full ESM downgrade) just to import. The package's CJS-only reconciler is a permanent maintenance burden in a modern ESM Node project.
+
+**Why the call was made early:** Bake-offs end the moment the answer is unambiguous. We spent zero render time on the loser and saved the planned D5+D6 budget for Spike 2 polish and Spike 4/5 prep.
+
+**Consequences:**
+- Stage 6 (Layout Engine) builds on top of the Spike 2 Step F code, which already uses Puppeteer + Paged.js.
+- Production needs a Ghostscript post-process step for ICC sRGB embedding (Skia/PDF doesn't ship one).
+- Chapter-by-chapter rendering hygiene is enforced via per-chapter browser sessions.
+- `@react-pdf/renderer` and `react`/`react-dom` deps stay installed for now (low cost) but are not used by production code. Removal scheduled for Phase 1 cleanup.
+
+---
+
 ## ADR-004 · 2026-01 · No Python Sidecar
 
 **Decision:** Node-only backend. No Python sidecar service in v1.
