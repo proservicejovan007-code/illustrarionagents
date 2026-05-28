@@ -18,13 +18,14 @@ import { stepB_assemblePrompt, type AssembledPrompt } from './step-b-assemble-pr
 import { stepC_generateImage } from './step-c-generate-image.js';
 import { stepD_upscale } from './step-d-upscale.js';
 import { stepE_dpiGate } from './step-e-dpi-gate.js';
+import { stepF_layoutPage } from './step-f-layout-page.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = path.resolve(__dirname, '../output/vertical-slice');
 
 interface CliArgs {
   skipApis: boolean;
-  step: 'A' | 'B' | 'C' | 'D' | 'E' | 'ALL';
+  step: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'ALL';
 }
 
 function parseArgs(argv: string[]): CliArgs {
@@ -33,8 +34,8 @@ function parseArgs(argv: string[]): CliArgs {
     if (a === '--skip-apis') args.skipApis = true;
     else if (a.startsWith('--step=')) {
       const v = a.slice(7).toUpperCase() as CliArgs['step'];
-      if (!['A', 'B', 'C', 'D', 'E', 'ALL'].includes(v)) {
-        throw new Error(`Invalid --step value: ${a}. Use A, B, C, D, E, or ALL.`);
+      if (!['A', 'B', 'C', 'D', 'E', 'F', 'ALL'].includes(v)) {
+        throw new Error(`Invalid --step value: ${a}. Use A, B, C, D, E, F, or ALL.`);
       }
       args.step = v;
     }
@@ -119,9 +120,16 @@ async function main(): Promise<void> {
     }
   }
 
+  // ---- Step F (layout → PDF, no APIs needed) ----
+  if ((args.step === 'ALL' || args.step === 'F') && manifest) {
+    const r = await stepF_layoutPage(manifest);
+    // eslint-disable-next-line no-console
+    console.log(`✓ F  Layout → PDF         ${path.basename(r.pdfPath)} (${(r.sizeBytes / 1024).toFixed(1)} KB)${r.usedPlaceholderImage ? ' [PLACEHOLDER IMAGE]' : ''}`);
+  }
+
   line();
   // eslint-disable-next-line no-console
-  console.log('  Step F (layout → PDF) — pending D3 (after Spike 1 picks PDF engine)\n');
+  console.log('  Spike 2 complete. Spike 1 (PDF engine bake-off) begins D4.\n');
 }
 
 main().catch((e) => {
